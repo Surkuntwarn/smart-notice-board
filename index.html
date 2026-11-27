@@ -1,37 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Digital Notice Board</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <h1>📢 Smart Digital Notice Board</h1>
-<p>ESP32 Wi-Fi Control Panel</p>
+    <p>ESP32 Wi-Fi Control Panel</p>
 
-    <link rel="stylesheet" href="style.css">
+    <div class="panel">
+        <h2>Enter Notice</h2>
 
-</body>
-</html>
-<body>
+        <textarea id="notice" maxlength="100"
+            placeholder="Type your notice here"></textarea>
 
-    <h2>Enter Notice</h2>
-    <div class="panel"></div>
+        <p id="counter">0 / 100 characters</p>
 
-    <textarea id="notice" maxlength="100" placeholder="Type your notice here"></textarea>
-    <p id="counter">0 / 100 characters</p>
-    
-    <button id="sendButton">Send Notice</button>
-    <button id="clearButton">Clear Display</button>
+        <button id="sendButton">Send Notice</button>
+        <button id="clearButton">Clear Display</button>
 
-    <h2>Display Preview</h2>
-    <p id="status">Status: Not Connected</p>
-    <p id="lastUpdated">Last Updated: --</p>
-    <p id="clock">Time: --:--:--</p>
+        <h2>Display Preview</h2>
 
-<div id="display">
-    Your notice will appear here
-</div>
+        <p id="status">Status: Not Connected</p>
+        <p id="lastUpdated">Last Updated: --</p>
+        <p id="clock">Time: --:--:--</p>
+
+        <div id="display">
+            Your notice will appear here
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
+</html>
