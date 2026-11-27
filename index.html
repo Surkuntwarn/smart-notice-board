@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Digital Notice Board</title>
+</head>
+
+<body>
+
+    <h1>📢 Smart Digital Notice Board</h1>
+<p>ESP32 Wi-Fi Control Panel</p>
+
+    <link rel="stylesheet" href="style.css">
+
+</body>
+</html>
+<body>
+
+    <h2>Enter Notice</h2>
+    <div class="panel"></div>
+
+    <textarea id="notice" maxlength="100" placeholder="Type your notice here"></textarea>
+    <p id="counter">0 / 100 characters</p>
+    
+    <button id="sendButton">Send Notice</button>
+    <button id="clearButton">Clear Display</button>
+
+    <h2>Display Preview</h2>
+    <p id="status">Status: Not Connected</p>
+    <p id="lastUpdated">Last Updated: --</p>
+    <p id="clock">Time: --:--:--</p>
+
+<div id="display">
+    Your notice will appear here
+</div>
+
+    <script src="script.js"></script>
+</body>

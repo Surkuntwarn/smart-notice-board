@@ -1,0 +1,117 @@
+ body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: #eef2f7;
+    color: #1f2937;
+    text-align: center;
+}
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+ 
+#display {
+    background-color: black;
+    color: lime;
+    padding: 20px;
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    overflow: hidden;
+}
+textarea {
+    width: 80%;
+    max-width: 600px;
+    height: 120px;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    resize: none;
+    
+}
+button {
+    padding: 12px 24px;
+    margin-left: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+}
+button:hover {
+    backgroung: #1d4ed8;
+}
+#display {
+    background: #050505;
+    color: #39ff14;
+    padding: 25px 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: 3px solid #222;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: scrollText 8s linear infinite;
+}
+
+@keyframes scrollText {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+#status {
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px;
+}
+h1 {
+    margin-bottom: 5px;
+}
+
+h1 + p {
+    color: #555;
+    font-size: 16px;
+    margin-top: 0;
+}
+.panel {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+@media (max-width: 600px) {
+    textarea {
+        width: 90%;
+    }
+
+    button {
+        margin: 5px;
+        padding: 10px 18px;
+    }
+
+    #display {
+        font-size: 20px;
+    }
+}
+#espStatus {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #fff3cd;
+    color: #856404;
+    font-weight: bold;
+    font-size: 14px;
+}
