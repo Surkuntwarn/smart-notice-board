@@ -2,126 +2,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Notice Board</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Notice Board</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="dashboard">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">N<span>.</span></div>
+        <div>
+          <h2>NOTICE<span>CORE</span></h2>
+          <small>IoT DISPLAY SYSTEM</small>
+        </div>
+      </div>
 
-        <header class="topbar">
-            <div class="brand">
-                <div class="brand-icon">▣</div>
-                <div>
-                    <h1>SmartBoard</h1>
-                    <p>Digital Notice Management</p>
-                </div>
-            </div>
-            <div class="system-badge">
-                <span class="dot"></span>
-                System Online
-            </div>
-        </header>
+      <div class="header-right">
+        <div class="live-badge"><span class="dot"></span> LIVE SYSTEM</div>
+        <div id="clock">--:--:--</div>
+      </div>
+    </header>
 
-        <section class="welcome">
-            <p class="eyebrow">CONTROL PANEL</p>
-            <h2>Manage your notices.</h2>
-            <p>Send important messages directly to your digital display.</p>
-        </section>
+    <main class="container">
+      <section class="heading">
+        <div>
+          <p class="eyebrow">CONTROL PANEL / OVERVIEW</p>
+          <h1>Digital Notice <span>Board</span></h1>
+          <p class="subtitle">Manage and broadcast messages remotely.</p>
+        </div>
+      </section>
 
-        <div class="content-grid">
-
-            <section class="card editor-card">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">MESSAGE COMPOSER</p>
-                        <h3>Create a notice</h3>
-                    </div>
-                    <span class="icon-box">✎</span>
-                </div>
-
-                <label for="notice">Your message</label>
-
-                <textarea id="notice" maxlength="1000"
-                    placeholder="Type your notice here..."></textarea>
-
-                <div class="textarea-footer">
-                    <span>Keep your message clear and concise</span>
-                    <span id="counter">0 / 1000</span>
-                </div>
-
-                <div class="button-group">
-                    <button id="sendButton" class="send-btn">
-                        <span>↗</span> Send Notice
-                    </button>
-                    <button id="clearButton" class="clear-btn">
-                        Clear Display
-                    </button>
-                </div>
-
-                <div class="status-box">
-                    <span class="status-label">SYSTEM STATUS</span>
-                    <p id="status">Status: Not Connected</p>
-                    <p id="lastUpdated">Last Updated: --</p>
-                </div>
-            </section>
-
-            <section class="card preview-card">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">DISPLAY MONITOR</p>
-                        <h3>Live preview</h3>
-                    </div>
-                    <span class="live-tag">LIVE</span>
-                </div>
-
-                <div class="display-frame">
-                    <div class="display-top">
-                        <span>LED MATRIX</span>
-                        <span>● ACTIVE</span>
-                    </div>
-
-                    <div class="led-screen">
-                        <div id="display">
-                            Your notice will appear here
-                        </div>
-                    </div>
-
-                    <p class="display-caption">
-                        <span class="dot"></span>
-                        Display preview
-                    </p>
-                </div>
-
-                <div class="info-row">
-                    <div class="info-item">
-                        <span class="info-icon">◷</span>
-                        <div>
-                            <p>Current time</p>
-                            <h4 id="clock">--:--:--</h4>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-icon">⌁</span>
-                        <div>
-                            <p>Connectivity</p>
-                            <h4>Wi-Fi Enabled</h4>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+      <section class="status-grid">
+        <div class="status-card">
+          <div class="card-top">
+            <span class="status-icon">◈</span>
+            <span class="online">● ONLINE</span>
+          </div>
+          <p class="label">CONTROLLER</p>
+          <h3>ESP32</h3>
+          <p class="muted">Wi-Fi enabled device</p>
         </div>
 
-        <footer>
-            <p>Smart Digital Notice Board</p>
-            <p>ESP32 · Firebase · Wi-Fi</p>
-        </footer>
+        <div class="status-card">
+          <div class="card-top">
+            <span class="status-icon">⌘</span>
+            <span class="online">● CONNECTED</span>
+          </div>
+          <p class="label">CLOUD SERVICE</p>
+          <h3>Firebase</h3>
+          <p class="muted">Realtime database</p>
+        </div>
 
-    </div>
+        <div class="status-card">
+          <div class="card-top">
+            <span class="status-icon">▦</span>
+            <span class="online">● ACTIVE</span>
+          </div>
+          <p class="label">DISPLAY UNIT</p>
+          <h3>MAX7219</h3>
+          <p class="muted">LED Matrix Module</p>
+        </div>
+      </section>
 
-    <script src="script.js"></script>
+      <section class="workspace">
+
+        <div class="panel composer">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">MESSAGE TRANSMISSION</p>
+              <h2>Compose Notice</h2>
+            </div>
+            <span class="number">01</span>
+          </div>
+
+          <label for="notice">MESSAGE CONTENT</label>
+          <textarea id="notice" maxlength="200"
+            placeholder="Type your notice here..."></textarea>
+
+          <div class="input-footer">
+            <span id="counter">0 / 200</span>
+            <span>Maximum characters</span>
+          </div>
+
+          <div class="button-group">
+            <button id="sendButton" class="send-btn">
+              TRANSMIT MESSAGE <span>↗</span>
+            </button>
+            <button id="clearButton" class="clear-btn">CLEAR</button>
+          </div>
+
+          <div class="message-status">
+            <span class="dot"></span>
+            <span id="status">Ready to send</span>
+          </div>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">HARDWARE SIMULATION</p>
+              <h2>Live Display</h2>
+            </div>
+            <span class="number">02</span>
+          </div>
+
+          <div class="display-frame">
+            <div class="display-top">
+              <span>LED_MATRIX_01</span>
+              <span class="display-light">● ACTIVE</span>
+            </div>
+
+            <div class="led-display">
+              <div id="display">WAITING FOR MESSAGE...</div>
+            </div>
+
+            <div class="display-bottom">
+              <span>MAX7219</span>
+              <span>4 MODULES</span>
+              <span>8 × 32</span>
+            </div>
+          </div>
+
+          <div class="preview-info">
+            <div>
+              <span class="label">LAST UPDATE</span>
+              <p id="lastUpdated">--</p>
+            </div>
+            <div>
+              <span class="label">PROTOCOL</span>
+              <p>Wi-Fi / HTTP</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="bottom-strip">
+        <div class="strip-item">
+          <span class="strip-dot"></span>
+          <div>
+            <strong>System Operational</strong>
+            <p>All modules ready</p>
+          </div>
+        </div>
+
+        <div class="strip-item">
+          <div>
+            <strong>Wireless Control</strong>
+            <p>ESP32 + Firebase</p>
+          </div>
+        </div>
+
+        <div class="strip-item">
+          <div>
+            <strong>Notice Transmission</strong>
+            <p>Cloud synchronized</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>NOTICECORE / DIGITAL COMMUNICATION SYSTEM</span>
+        <span>ENGINEERING PROJECT</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
+
