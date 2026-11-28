@@ -1,36 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Digital Notice Board</title>
+    <title>Smart Notice Board</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>📢 Smart Digital Notice Board</h1>
-    <p>ESP32 Wi-Fi Control Panel</p>
+    <div class="dashboard">
 
-    <div class="panel">
-        <h2>Enter Notice</h2>
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">▣</div>
+                <div>
+                    <h1>SmartBoard</h1>
+                    <p>Digital Notice Management</p>
+                </div>
+            </div>
+            <div class="system-badge">
+                <span class="dot"></span>
+                System Online
+            </div>
+        </header>
 
-        <textarea id="notice" maxlength="100"
-            placeholder="Type your notice here"></textarea>
+        <section class="welcome">
+            <p class="eyebrow">CONTROL PANEL</p>
+            <h2>Manage your notices.</h2>
+            <p>Send important messages directly to your digital display.</p>
+        </section>
 
-        <p id="counter">0 / 100 characters</p>
+        <div class="content-grid">
 
-        <button id="sendButton">Send Notice</button>
-        <button id="clearButton">Clear Display</button>
+            <section class="card editor-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MESSAGE COMPOSER</p>
+                        <h3>Create a notice</h3>
+                    </div>
+                    <span class="icon-box">✎</span>
+                </div>
 
-        <h2>Display Preview</h2>
+                <label for="notice">Your message</label>
 
-        <p id="status">Status: Not Connected</p>
-        <p id="lastUpdated">Last Updated: --</p>
-        <p id="clock">Time: --:--:--</p>
+                <textarea id="notice" maxlength="100"
+                    placeholder="Type your notice here..."></textarea>
 
-        <div id="display">
-            Your notice will appear here
+                <div class="textarea-footer">
+                    <span>Keep your message clear and concise</span>
+                    <span id="counter">0 / 100</span>
+                </div>
+
+                <div class="button-group">
+                    <button id="sendButton" class="send-btn">
+                        <span>↗</span> Send Notice
+                    </button>
+                    <button id="clearButton" class="clear-btn">
+                        Clear Display
+                    </button>
+                </div>
+
+                <div class="status-box">
+                    <span class="status-label">SYSTEM STATUS</span>
+                    <p id="status">Status: Not Connected</p>
+                    <p id="lastUpdated">Last Updated: --</p>
+                </div>
+            </section>
+
+            <section class="card preview-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DISPLAY MONITOR</p>
+                        <h3>Live preview</h3>
+                    </div>
+                    <span class="live-tag">LIVE</span>
+                </div>
+
+                <div class="display-frame">
+                    <div class="display-top">
+                        <span>LED MATRIX</span>
+                        <span>● ACTIVE</span>
+                    </div>
+
+                    <div class="led-screen">
+                        <div id="display">
+                            Your notice will appear here
+                        </div>
+                    </div>
+
+                    <p class="display-caption">
+                        <span class="dot"></span>
+                        Display preview
+                    </p>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-item">
+                        <span class="info-icon">◷</span>
+                        <div>
+                            <p>Current time</p>
+                            <h4 id="clock">--:--:--</h4>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">⌁</span>
+                        <div>
+                            <p>Connectivity</p>
+                            <h4>Wi-Fi Enabled</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </div>
+
+        <footer>
+            <p>Smart Digital Notice Board</p>
+            <p>ESP32 · Firebase · Wi-Fi</p>
+        </footer>
+
     </div>
 
     <script src="script.js"></script>
