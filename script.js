@@ -79,7 +79,7 @@ document.getElementById("notice").oninput = function() {
     let length = this.value.length;
 
     document.getElementById("counter").innerText =
-        length + " / 100 characters";
+        length + " / 1000 characters";
 };
 
 // CLOCK
