@@ -1,176 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Notice Board</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>NoticeCore | IoT Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo">N<span>.</span></div>
-        <div>
-          <h2>NOTICE<span>CORE</span></h2>
-          <small>IoT DISPLAY SYSTEM</small>
-        </div>
-      </div>
-
-      <div class="header-right">
-        <div class="live-badge"><span class="dot"></span> LIVE SYSTEM</div>
-        <div id="clock">--:--:--</div>
-      </div>
-    </header>
-
-    <main class="container">
-      <section class="heading">
-        <div>
-          <p class="eyebrow">CONTROL PANEL / OVERVIEW</p>
-          <h1>Digital Notice <span>Board</span></h1>
-          <p class="subtitle">Manage and broadcast messages remotely.</p>
-        </div>
-      </section>
-
-      <section class="status-grid">
-        <div class="status-card">
-          <div class="card-top">
-            <span class="status-icon">◈</span>
-            <span class="online">● ONLINE</span>
-          </div>
-          <p class="label">CONTROLLER</p>
-          <h3>ESP32</h3>
-          <p class="muted">Wi-Fi enabled device</p>
-        </div>
-
-        <div class="status-card">
-          <div class="card-top">
-            <span class="status-icon">⌘</span>
-            <span class="online">● CONNECTED</span>
-          </div>
-          <p class="label">CLOUD SERVICE</p>
-          <h3>Firebase</h3>
-          <p class="muted">Realtime database</p>
-        </div>
-
-        <div class="status-card">
-          <div class="card-top">
-            <span class="status-icon">▦</span>
-            <span class="online">● ACTIVE</span>
-          </div>
-          <p class="label">DISPLAY UNIT</p>
-          <h3>MAX7219</h3>
-          <p class="muted">LED Matrix Module</p>
-        </div>
-      </section>
-
-      <section class="workspace">
-
-        <div class="panel composer">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">MESSAGE TRANSMISSION</p>
-              <h2>Compose Notice</h2>
-            </div>
-            <span class="number">01</span>
-          </div>
-
-          <label for="notice">MESSAGE CONTENT</label>
-          <textarea id="notice" maxlength="200"
-            placeholder="Type your notice here..."></textarea>
-
-          <div class="input-footer">
-            <span id="counter">0 / 200</span>
-            <span>Maximum characters</span>
-          </div>
-
-          <div class="button-group">
-            <button id="sendButton" class="send-btn">
-              TRANSMIT MESSAGE <span>↗</span>
-            </button>
-            <button id="clearButton" class="clear-btn">CLEAR</button>
-          </div>
-
-          <div class="message-status">
-            <span class="dot"></span>
-            <span id="status">Ready to send</span>
-          </div>
-        </div>
-
-        <div class="panel preview-panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">HARDWARE SIMULATION</p>
-              <h2>Live Display</h2>
-            </div>
-            <span class="number">02</span>
-          </div>
-
-          <div class="display-frame">
-            <div class="display-top">
-              <span>LED_MATRIX_01</span>
-              <span class="display-light">● ACTIVE</span>
-            </div>
-
-            <div class="led-display">
-              <div id="display">WAITING FOR MESSAGE...</div>
-            </div>
-
-            <div class="display-bottom">
-              <span>MAX7219</span>
-              <span>4 MODULES</span>
-              <span>8 × 32</span>
-            </div>
-          </div>
-
-          <div class="preview-info">
-            <div>
-              <span class="label">LAST UPDATE</span>
-              <p id="lastUpdated">--</p>
-            </div>
-            <div>
-              <span class="label">PROTOCOL</span>
-              <p>Wi-Fi / HTTP</p>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      <section class="bottom-strip">
-        <div class="strip-item">
-          <span class="strip-dot"></span>
-          <div>
-            <strong>System Operational</strong>
-            <p>All modules ready</p>
-          </div>
-        </div>
-
-        <div class="strip-item">
-          <div>
-            <strong>Wireless Control</strong>
-            <p>ESP32 + Firebase</p>
-          </div>
-        </div>
-
-        <div class="strip-item">
-          <div>
-            <strong>Notice Transmission</strong>
-            <p>Cloud synchronized</p>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <span>NOTICECORE / DIGITAL COMMUNICATION SYSTEM</span>
-        <span>ENGINEERING PROJECT</span>
-      </footer>
-    </main>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">N<span>.</span></span><span class="brand-copy"><strong>NOTICE<span>CORE</span></strong><small>SMART DISPLAY SYSTEM</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="side-nav">
+    <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+    <a class="nav-link" href="#composer"><span class="nav-icon">↗</span>Notice control</a>
+    <a class="nav-link" href="#device-status"><span class="nav-icon">⌘</span>Device status</a>
+    <a class="nav-link" href="#activity"><span class="nav-icon">≡</span>Activity log</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="connection-card"><div class="connection-orb"><span></span></div><div><strong>Cloud connection</strong><small id="sidebarConnection">Checking Firebase…</small></div></div>
+    <div class="sidebar-footer">NOTICECORE <span>•</span> PROJECT BUILD</div>
   </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
-
+</aside>
+<main class="main-content">
+<header class="topbar">
+  <div class="mobile-brand"><span class="brand-mark">N<span>.</span></span><strong>NOTICECORE</strong></div>
+  <div class="breadcrumb"><span>WORKSPACE</span><b>/</b> OVERVIEW</div>
+  <div class="topbar-right"><div class="live-indicator"><i></i> LIVE CONTROL PANEL</div><div class="clock-wrap"><small>LOCAL TIME</small><strong id="clock">--:--:--</strong></div></div>
+</header>
+<section class="page-content" id="overview">
+  <div class="welcome-row">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span>IOT MANAGEMENT PLATFORM</div><h1>Digital Notice <span>Board</span></h1><p class="page-subtitle">Compose, publish and monitor messages across your display.</p></div>
+    <div class="system-chip"><span class="pulse-dot"></span><span id="status">Ready to send</span></div>
+  </div>
+  <section class="metrics-grid" id="device-status">
+    <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">⌘</span><span class="metric-tag">CONTROLLER</span></div><div class="metric-main"><strong>ESP32</strong><span class="metric-state"><i></i> FIRMWARE DEVICE</span></div><p>Wi-Fi enabled microcontroller</p></article>
+    <article class="metric-card"><div class="metric-top"><span class="metric-icon violet">◈</span><span class="metric-tag">CLOUD DATABASE</span></div><div class="metric-main"><strong>Firebase</strong><span class="metric-state" id="firebaseState"><i></i> CHECKING</span></div><p>Realtime Database connection</p></article>
+    <article class="metric-card"><div class="metric-top"><span class="metric-icon cyan">▦</span><span class="metric-tag">DISPLAY UNIT</span></div><div class="metric-main"><strong>MAX7219</strong><span class="metric-state"><i></i> 4 MODULES</span></div><p>32 × 8 LED matrix display</p></article>
+  </section>
+  <section class="work-grid">
+    <article class="panel composer-panel" id="composer">
+      <div class="panel-heading"><div><div class="eyebrow">01 / MESSAGE TRANSMISSION</div><h2>Compose a notice</h2><p>Send a message to your connected display.</p></div><span class="panel-symbol">↗</span></div>
+      <label for="notice">MESSAGE CONTENT</label>
+      <textarea id="notice" maxlength="200" placeholder="Type your announcement here…"></textarea>
+      <div class="input-meta"><span id="counter">0 / 200</span><span>Maximum 200 characters</span></div>
+      <div class="quick-hint"><span>✦</span> Keep your message short for easier reading on the LED matrix.</div>
+      <div class="action-row"><button id="sendButton" class="primary-button" type="button"><span>Broadcast notice</span><b>↗</b></button><button id="clearButton" class="secondary-button" type="button">Clear</button></div>
+      <div class="composer-foot"><span class="tiny-dot"></span><span id="composerFeedback">Connected to the notice control panel</span></div>
+    </article>
+    <article class="panel display-panel">
+      <div class="panel-heading"><div><div class="eyebrow">02 / HARDWARE PREVIEW</div><h2>Live display</h2><p>Message preview for the LED matrix.</p></div><span class="preview-live"><i></i> PREVIEW</span></div>
+      <div class="hardware"><div class="hardware-top"><span>MAX7219_MATRIX_01</span><span>● POWER</span></div><div class="led-window"><div class="led-grid"></div><div class="led-viewport"><div id="display">WAITING FOR MESSAGE...</div></div></div><div class="hardware-bottom"><span>32 × 8 PIXELS</span><span>4 CASCADED MODULES</span><span>5V DC</span></div></div>
+      <div class="display-meta"><div><small>LAST UPDATED</small><strong id="lastUpdated">Not updated yet</strong></div><div><small>TRANSMISSION</small><strong>Firebase / HTTP</strong></div></div>
+    </article>
+  </section>
+  <section class="lower-grid">
+    <article class="panel activity-panel" id="activity"><div class="lower-heading"><div><div class="eyebrow">03 / RECENT EVENTS</div><h2>Activity log</h2></div><span class="history-label">THIS SESSION</span></div><div id="activityList" class="activity-list"><div class="empty-activity">Your recent notice activity will appear here.</div></div></article>
+    <article class="panel info-panel"><div class="lower-heading"><div><div class="eyebrow">04 / SYSTEM OVERVIEW</div><h2>Device information</h2></div><span class="info-symbol">⌁</span></div>
+      <div class="info-row"><span>Microcontroller</span><strong>ESP32</strong></div><div class="info-row"><span>Display driver</span><strong>MAX7219</strong></div><div class="info-row"><span>Cloud service</span><strong>Firebase RTDB</strong></div><div class="info-row"><span>Communication</span><strong>Wi-Fi</strong></div>
+      <div class="info-note"><span>i</span><p>ESP32 display updates are handled by the device firmware. This dashboard confirms Firebase communication, not direct hardware telemetry.</p></div>
+    </article>
+  </section>
+  <footer class="page-footer"><span>NOTICECORE <b>•</b> SMART DIGITAL NOTICE BOARD</span><span>ENGINEERING PROJECT <b>·</b> CONTROL CENTER</span></footer>
+</section>
+</main></div>
+<script src="script.js"></script>
+</body></html>
