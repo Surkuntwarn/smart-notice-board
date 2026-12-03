@@ -2,16 +2,39 @@
 const FIREBASE_URL =
 "https://smart-notice-board-1b11f-default-rtdb.asia-southeast1.firebasedatabase.app/notice.json";
 
+const noticeInput = document.getElementById("notice");
+const display = document.getElementById("display");
+const status = document.getElementById("status");
+const counter = document.getElementById("counter");
+const lastUpdated = document.getElementById("lastUpdated");
+
+let currentNotice = "";
+let lastFirebaseNotice = null;
+
+// SCROLLING DISPLAY
+function showNotice(message) {
+    currentNotice = message || "WAITING FOR MESSAGE...";
+
+    // Restart animation whenever a new message arrives
+    display.style.animation = "none";
+    display.innerText = currentNotice;
+
+    void display.offsetWidth;
+
+    display.style.animation = "ledScroll 12s linear infinite";
+}
+
 // SEND NOTICE
 document.getElementById("sendButton").onclick = async function() {
-    let notice = document.getElementById("notice").value;
 
-    if (notice.trim() === "") {
+    const notice = noticeInput.value.trim();
+
+    if (!notice) {
         alert("Please enter a notice!");
         return;
     }
 
-    document.getElementById("status").innerText = "Status: Sending...";
+    status.innerText = "Status: Sending...";
 
     try {
         const response = await fetch(FIREBASE_URL, {
@@ -26,28 +49,28 @@ document.getElementById("sendButton").onclick = async function() {
             throw new Error("Firebase connection failed");
         }
 
-        document.getElementById("display").innerText = notice;
-        document.getElementById("status").innerText =
-            "Status: Notice sent successfully";
+        lastFirebaseNotice = notice;
+        showNotice(notice);
 
-        document.getElementById("notice").value = "";
+        status.innerText = "Status: Notice sent successfully";
+        noticeInput.value = "";
+        counter.innerText = "0 / 200";
 
-        document.getElementById("lastUpdated").innerText =
-            "Last Updated: " + new Date().toLocaleTimeString();
+        lastUpdated.innerText = new Date().toLocaleTimeString();
 
     } catch (error) {
-        document.getElementById("status").innerText =
-            "Status: Connection failed";
-
+        console.error(error);
+        status.innerText = "Status: Connection failed";
         alert("Could not send notice to Firebase.");
     }
 };
 
 // CLEAR DISPLAY
 document.getElementById("clearButton").onclick = async function() {
-    document.getElementById("notice").value = "";
-    document.getElementById("display").innerText = "Display Cleared";
-    document.getElementById("status").innerText = "Status: Clearing...";
+
+    noticeInput.value = "";
+    counter.innerText = "0 / 200";
+    status.innerText = "Status: Clearing...";
 
     try {
         const response = await fetch(FIREBASE_URL, {
@@ -62,32 +85,61 @@ document.getElementById("clearButton").onclick = async function() {
             throw new Error("Clear failed");
         }
 
-        document.getElementById("status").innerText =
-            "Status: Display Cleared";
+        lastFirebaseNotice = "";
+        showNotice("DISPLAY CLEARED");
 
-        document.getElementById("lastUpdated").innerText =
-            "Last Updated: " + new Date().toLocaleTimeString();
+        status.innerText = "Status: Display Cleared";
+        lastUpdated.innerText = new Date().toLocaleTimeString();
 
     } catch (error) {
-        document.getElementById("status").innerText =
-            "Status: Clear failed";
+        console.error(error);
+        status.innerText = "Status: Clear failed";
     }
 };
 
 // CHARACTER COUNTER
-document.getElementById("notice").oninput = function() {
-    let length = this.value.length;
+noticeInput.addEventListener("input", function() {
+    counter.innerText = this.value.length + " / 200";
+});
 
-    document.getElementById("counter").innerText =
-        length + " / 1000 characters";
-};
+// LIVE FIREBASE LISTENER
+async function listenFirebase() {
+
+    try {
+        const response = await fetch(FIREBASE_URL);
+
+        if (!response.ok) {
+            throw new Error("Firebase read failed");
+        }
+
+        const notice = await response.json();
+
+        if (typeof notice === "string" && notice !== lastFirebaseNotice) {
+
+            lastFirebaseNotice = notice;
+
+            if (notice !== "") {
+                showNotice(notice);
+            } else {
+                showNotice("WAITING FOR MESSAGE...");
+            }
+
+            lastUpdated.innerText = new Date().toLocaleTimeString();
+        }
+
+    } catch (error) {
+        console.error("Firebase listener:", error);
+    }
+}
+
+// Check Firebase periodically
+listenFirebase();
+setInterval(listenFirebase, 2000);
 
 // CLOCK
 function updateClock() {
-    let time = new Date().toLocaleTimeString();
-
     document.getElementById("clock").innerText =
-        "Time: " + time;
+        new Date().toLocaleTimeString();
 }
 
 setInterval(updateClock, 1000);
